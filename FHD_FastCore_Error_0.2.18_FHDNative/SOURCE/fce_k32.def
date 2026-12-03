@@ -1,0 +1,5 @@
+LIBRARY KERNEL32.dll
+EXPORTS
+    VirtualProtect@16
+    FlushInstructionCache@12
+    GetModuleHandleExW@12
