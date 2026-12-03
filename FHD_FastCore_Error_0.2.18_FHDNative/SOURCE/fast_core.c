@@ -675,7 +675,7 @@ int WINAPI FHDPlugin_Query(Info *out)
         return 0;
     out->required_api = 1;
     copy_wide(out->id, plugin_id);
-    copy_wide(out->version, L"0.2.18");
+    copy_wide(out->version, L"0.2.21");
     copy_wide(out->description, L"Generation, turn and save recovery fixes (FHDNative Dynamic)");
     if (out->size >= sizeof(*out))
         out->exclusive_capabilities = 0;
@@ -703,7 +703,7 @@ Word32 WINAPI FHDPlugin_Initialize(const Host *host)
             fc_bind_scene_recovery();
             fc_bind_script_recovery();
             Wide msg[96];
-            const Wide pre[] = L"FastCore 0.2.18: FHDCore dynamic resolver active (";
+            const Wide pre[] = L"FastCore 0.2.21: FHDCore dynamic resolver active (";
             int k = 0;
             while (pre[k]) { msg[k] = pre[k]; k++; }
             if (found >= 100) msg[k++] = (Wide)(L'0' + (found / 100) % 10);
@@ -716,7 +716,7 @@ Word32 WINAPI FHDPlugin_Initialize(const Host *host)
             report(host, msg);
             if (found < 198) {
                 Wide mbuf[128];
-                const Wide mpre[] = L"FastCore 0.2.18 missing VAs:";
+                const Wide mpre[] = L"FastCore 0.2.21 missing VAs:";
                 int mp = 0;
                 while (mpre[mp]) { mbuf[mp] = mpre[mp]; mp++; }
                 for (int mi = 0; mi < 12; ++mi) {
