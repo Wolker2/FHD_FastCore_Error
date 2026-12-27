@@ -1,0 +1,20 @@
+Bm ^{
+    FHDFCE ^{
+        2FastBtnN=Mods\FHD_MODS\FHD_FastCore_Error\DATA\UI\2FastBtnN.gi
+        2FastBtnA=Mods\FHD_MODS\FHD_FastCore_Error\DATA\UI\2FastBtnA.gi
+        2FastBtnD=Mods\FHD_MODS\FHD_FastCore_Error\DATA\UI\2FastBtnD.gi
+        2PanelBg=Mods\FHD_MODS\FHD_FastCore_Error\DATA\UI\2PanelBg.gi
+        2BtnN=Mods\FHD_MODS\FHD_FastCore_Error\DATA\UI\2BtnN.gi
+        2BtnA=Mods\FHD_MODS\FHD_FastCore_Error\DATA\UI\2BtnA.gi
+        2BtnD=Mods\FHD_MODS\FHD_FastCore_Error\DATA\UI\2BtnD.gi
+        2TogOnN=Mods\FHD_MODS\FHD_FastCore_Error\DATA\UI\2TogOnN.gi
+        2TogOnA=Mods\FHD_MODS\FHD_FastCore_Error\DATA\UI\2TogOnA.gi
+        2TogOnD=Mods\FHD_MODS\FHD_FastCore_Error\DATA\UI\2TogOnD.gi
+        2TogOffN=Mods\FHD_MODS\FHD_FastCore_Error\DATA\UI\2TogOffN.gi
+        2TogOffA=Mods\FHD_MODS\FHD_FastCore_Error\DATA\UI\2TogOffA.gi
+        2TogOffD=Mods\FHD_MODS\FHD_FastCore_Error\DATA\UI\2TogOffD.gi
+        2SmallN=Mods\FHD_MODS\FHD_FastCore_Error\DATA\UI\2SmallN.gi
+        2SmallA=Mods\FHD_MODS\FHD_FastCore_Error\DATA\UI\2SmallA.gi
+        2SmallD=Mods\FHD_MODS\FHD_FastCore_Error\DATA\UI\2SmallD.gi
+    }
+}
