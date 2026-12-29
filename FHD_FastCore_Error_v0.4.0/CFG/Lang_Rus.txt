@@ -1,0 +1,50 @@
+FHDFCE ^{
+    TestMode=0
+    UI ^{
+        BtnOpen=FAST
+        Title=FHD FastCore Error v0.4.0 — Настройки и сводка
+        PresimLabel=Дни старта галактики:
+        OptSpeedup=Ускорение игры
+        OptErrorGuard=Перехват ошибок
+        OrphanLabel=Остатки модов:
+        BtnLog=Лог
+        BtnClean=Очистить
+        BtnTabSafe=Безопасно откл.
+        BtnTabRisk=Опасно откл.
+        BtnTabFixes=Перехваты
+        BtnTabProf=Тормоза
+        OptPopupOpt=Окно предупреждения
+        OptAutoClean=Автоочистка
+        On=ВКЛ
+        Off=ВЫКЛ
+        RestartNote=Изменены патчи ядра — вступят в силу после перезапуска игры. (Наведите на кнопку для подсказки)
+        SavedNote=Настройки сохраняются автоматически. Наведите курсор на любую кнопку, чтобы увидеть пояснение.
+        BtnPrev=-
+        BtnNext=+
+        BtnTestPopup=Показать окно
+        BtnClose=Закрыть
+        PageWord=Стр.
+        HintPresim=Дни симуляции при старте НОВОЙ игры (60 быстрее, 300 стандарт). Рестарт.
+        HintSpeedup=Ускорение ядра: сектора, рейтинг, PlanetPosCache, RepelOptimized, ArraySort.
+        HintPopupOpt=Окно сводки после загрузки сейва только при критических откл. модах. Сразу.
+        HintErrorGuard=Заглушки иконок/портретов, 11 защит сейвов и TextureLockGuard. Рестарт.
+        HintLog=Показать остатки модов и хвосты (звёзды/NPC) + копировать сводку в буфер.
+        HintTabSafe=Безопасно отключённые моды (без DLL, перехвачены FastCore Error).
+        HintTabRisk=Опасно отключённые моды (с нативными DLL или удалённые с диска).
+        HintTabFixes=Перехваченные ошибки скриптов, иконок, портретов и ресурсов сейва.
+        HintTabProf=Профилировщик хода: показывает в мс самые тяжёлые скрипты модов.
+        HintClean=Очистить ракеты, награды, далёкий мусор, старые новости и хвосты звёзд/NPC.
+        HintAutoClean=Автоочистка раз в 60 ходов: убирает далёкий мусор и старые новости. Сразу.
+        HintPopup=Предпросмотр окна сводки, которое появляется при критических откл. модах.
+        HintClose=Закрыть окно настроек FHD FastCore Error.
+    }
+}
+
+Script ^{
+    FHDFCE_UI ^{
+        Open=InterfaceState('CfgSettings','PanelSet',0); InterfaceState('CfgSettings','ButGroup0',0); InterfaceState('CfgSettings','ButGroup1',0); InterfaceState('CfgSettings','ButGroup2',0); InterfaceState('CfgSettings','FHDFCE_BtnFast',0); InterfaceState('CfgSettings','FHDFCE_Overlay',1);
+        Close=unknown fnClo=ImportedFunction('FHDFastCoreError','FHDFCE_OnCloseOverlay'); fnClo(); InterfaceState('CfgSettings','FHDFCE_Overlay',0); InterfaceState('CfgSettings','PanelSet',1); InterfaceState('CfgSettings','ButGroup0',1); InterfaceState('CfgSettings','ButGroup1',1); InterfaceState('CfgSettings','ButGroup2',1); InterfaceState('CfgSettings','FHDFCE_BtnFast',1);
+        Refresh=unknown fnDays=ImportedFunction('FHDFastCoreError','FHDFCE_GetPresimDays'); int daysVal=fnDays(); int segs=(daysVal-60)/20; str barTxt='['; int idxBar=0; while(idxBar<13){ if(idxBar<=segs){ barTxt=barTxt+'#'; } else { barTxt=barTxt+'.'; } idxBar=idxBar+1; } barTxt=barTxt+'] '+daysVal+' / 300'; InterfaceText('CfgSettings','FHDFCE_LblPresimVal',barTxt); str txtOn='<color=90,255,130>'+CT('FHDFCE.UI.On')+'</color>'; str txtOff='<color=170,180,195>'+CT('FHDFCE.UI.Off')+'</color>'; unknown fnSp=ImportedFunction('FHDFastCoreError','FHDFCE_GetSpeedup'); if(fnSp()>0){ InterfaceText('CfgSettings','FHDFCE_LblSpeedup',CT('FHDFCE.UI.OptSpeedup')+': '+txtOn); } else { InterfaceText('CfgSettings','FHDFCE_LblSpeedup',CT('FHDFCE.UI.OptSpeedup')+': '+txtOff); } unknown fnEg=ImportedFunction('FHDFastCoreError','FHDFCE_GetErrorGuard'); if(fnEg()>0){ InterfaceText('CfgSettings','FHDFCE_LblErrorGuard',CT('FHDFCE.UI.OptErrorGuard')+': '+txtOn); } else { InterfaceText('CfgSettings','FHDFCE_LblErrorGuard',CT('FHDFCE.UI.OptErrorGuard')+': '+txtOff); } unknown fnPo=ImportedFunction('FHDFastCoreError','FHDFCE_GetPopupEnabled'); if(fnPo()>0){ InterfaceText('CfgSettings','FHDFCE_LblPopupOpt',CT('FHDFCE.UI.OptPopupOpt')+': '+txtOn); } else { InterfaceText('CfgSettings','FHDFCE_LblPopupOpt',CT('FHDFCE.UI.OptPopupOpt')+': '+txtOff); } unknown fnAc=ImportedFunction('FHDFastCoreError','FHDFCE_GetAutoClean'); if(fnAc()>0){ InterfaceText('CfgSettings','FHDFCE_LblAutoClean',CT('FHDFCE.UI.OptAutoClean')+': '+txtOn); } else { InterfaceText('CfgSettings','FHDFCE_LblAutoClean',CT('FHDFCE.UI.OptAutoClean')+': '+txtOff); } unknown fnRam=ImportedFunction('FHDFastCoreError','FHDFCE_GetRamText'); InterfaceText('CfgSettings','FHDFCE_LblRam',fnRam()); unknown fnCl=ImportedFunction('FHDFastCoreError','FHDFCE_GetCleanStatus'); str clTxt=fnCl(); if(clTxt!=''){ InterfaceText('CfgSettings','FHDFCE_LblStatus','<color=120,255,160>'+clTxt+'</color>'); } else { unknown fnRst=ImportedFunction('FHDFastCoreError','FHDFCE_GetRestartNeeded'); if(fnRst()>0){ InterfaceText('CfgSettings','FHDFCE_LblStatus','<color=255,215,0>'+CT('FHDFCE.UI.RestartNote')+'</color>'); } else { InterfaceText('CfgSettings','FHDFCE_LblStatus','<color=140,210,255>'+CT('FHDFCE.UI.SavedNote')+'</color>'); } } unknown fnHdr=ImportedFunction('FHDFastCoreError','FHDFCE_GetStatsHeader'); InterfaceText('CfgSettings','FHDFCE_LblStats',fnHdr()); unknown fnPg=ImportedFunction('FHDFastCoreError','FHDFCE_GetPageText'); InterfaceText('CfgSettings','FHDFCE_LblReport',fnPg()); unknown fnPi=ImportedFunction('FHDFastCoreError','FHDFCE_GetPageIndex'); unknown fnPc=ImportedFunction('FHDFastCoreError','FHDFCE_GetPageCount'); InterfaceText('CfgSettings','FHDFCE_LblPage',CT('FHDFCE.UI.PageWord')+' '+fnPi()+'/'+fnPc());
+        RestoreStatus=unknown fnCl=ImportedFunction('FHDFastCoreError','FHDFCE_GetCleanStatus'); str clTxt=fnCl(); if(clTxt!=''){ InterfaceText('CfgSettings','FHDFCE_LblStatus','<color=120,255,160>'+clTxt+'</color>'); } else { unknown fnRst=ImportedFunction('FHDFastCoreError','FHDFCE_GetRestartNeeded'); if(fnRst()>0){ InterfaceText('CfgSettings','FHDFCE_LblStatus','<color=255,215,0>'+CT('FHDFCE.UI.RestartNote')+'</color>'); } else { InterfaceText('CfgSettings','FHDFCE_LblStatus','<color=140,210,255>'+CT('FHDFCE.UI.SavedNote')+'</color>'); } }
+    }
+}

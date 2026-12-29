@@ -1,0 +1,50 @@
+FHDFCE ^{
+    TestMode=0
+    UI ^{
+        BtnOpen=FAST
+        Title=FHD FastCore Error v0.4.0 — Settings & Report
+        PresimLabel=Galaxy warmup days:
+        OptSpeedup=Game Speedup
+        OptErrorGuard=Error Interception
+        OrphanLabel=Mod Remnants:
+        BtnLog=Log
+        BtnClean=Clean
+        BtnTabSafe=Safe Disabled
+        BtnTabRisk=Risk Disabled
+        BtnTabFixes=Intercepts
+        BtnTabProf=Profiler
+        OptPopupOpt=Load Warning Popup
+        OptAutoClean=Auto-Clean
+        On=ON
+        Off=OFF
+        RestartNote=Core patches changed — takes effect after game restart. (Hover any button for details)
+        SavedNote=Settings auto-save to INI. Hover any button to see what it does.
+        BtnPrev=-
+        BtnNext=+
+        BtnTestPopup=Show Popup
+        BtnClose=Close
+        PageWord=Page
+        HintPresim=Days simulated on NEW game start (60 fast, 300 vanilla). Restart required.
+        HintSpeedup=Core speedups: sectors, rating, PlanetPosCache, RepelOptimized & ArraySort.
+        HintPopupOpt=Show post-load warning popup only for critical disabled mods. Instant.
+        HintErrorGuard=Icon/portrait fallbacks, 11 save guards and TextureLockGuard. Restart.
+        HintLog=Show mod remnants and script tails (stars/NPCs) + copy summary to clipboard.
+        HintTabSafe=Safely disabled mods (no native DLL, neutralized by FastCore Error).
+        HintTabRisk=Risky disabled mods (native DLL or removed from disk).
+        HintTabFixes=Intercepted script, icon, portrait and resource fallbacks on save load.
+        HintTabProf=Turn profiler: shows in ms which mod scripts slow down turns the most.
+        HintClean=Clean orphaned missiles, awards, remote debris, old news and script tails.
+        HintAutoClean=Auto-clean every 60 turns: removes heavy remote debris & old news. Instant.
+        HintPopup=Preview the post-load summary popup shown for critical disabled mods.
+        HintClose=Close the FHD FastCore Error settings overlay.
+    }
+}
+
+Script ^{
+    FHDFCE_UI ^{
+        Open=InterfaceState('CfgSettings','PanelSet',0); InterfaceState('CfgSettings','ButGroup0',0); InterfaceState('CfgSettings','ButGroup1',0); InterfaceState('CfgSettings','ButGroup2',0); InterfaceState('CfgSettings','FHDFCE_BtnFast',0); InterfaceState('CfgSettings','FHDFCE_Overlay',1);
+        Close=unknown fnClo=ImportedFunction('FHDFastCoreError','FHDFCE_OnCloseOverlay'); fnClo(); InterfaceState('CfgSettings','FHDFCE_Overlay',0); InterfaceState('CfgSettings','PanelSet',1); InterfaceState('CfgSettings','ButGroup0',1); InterfaceState('CfgSettings','ButGroup1',1); InterfaceState('CfgSettings','ButGroup2',1); InterfaceState('CfgSettings','FHDFCE_BtnFast',1);
+        Refresh=unknown fnDays=ImportedFunction('FHDFastCoreError','FHDFCE_GetPresimDays'); int daysVal=fnDays(); int segs=(daysVal-60)/20; str barTxt='['; int idxBar=0; while(idxBar<13){ if(idxBar<=segs){ barTxt=barTxt+'#'; } else { barTxt=barTxt+'.'; } idxBar=idxBar+1; } barTxt=barTxt+'] '+daysVal+' / 300'; InterfaceText('CfgSettings','FHDFCE_LblPresimVal',barTxt); str txtOn='<color=90,255,130>'+CT('FHDFCE.UI.On')+'</color>'; str txtOff='<color=170,180,195>'+CT('FHDFCE.UI.Off')+'</color>'; unknown fnSp=ImportedFunction('FHDFastCoreError','FHDFCE_GetSpeedup'); if(fnSp()>0){ InterfaceText('CfgSettings','FHDFCE_LblSpeedup',CT('FHDFCE.UI.OptSpeedup')+': '+txtOn); } else { InterfaceText('CfgSettings','FHDFCE_LblSpeedup',CT('FHDFCE.UI.OptSpeedup')+': '+txtOff); } unknown fnEg=ImportedFunction('FHDFastCoreError','FHDFCE_GetErrorGuard'); if(fnEg()>0){ InterfaceText('CfgSettings','FHDFCE_LblErrorGuard',CT('FHDFCE.UI.OptErrorGuard')+': '+txtOn); } else { InterfaceText('CfgSettings','FHDFCE_LblErrorGuard',CT('FHDFCE.UI.OptErrorGuard')+': '+txtOff); } unknown fnPo=ImportedFunction('FHDFastCoreError','FHDFCE_GetPopupEnabled'); if(fnPo()>0){ InterfaceText('CfgSettings','FHDFCE_LblPopupOpt',CT('FHDFCE.UI.OptPopupOpt')+': '+txtOn); } else { InterfaceText('CfgSettings','FHDFCE_LblPopupOpt',CT('FHDFCE.UI.OptPopupOpt')+': '+txtOff); } unknown fnAc=ImportedFunction('FHDFastCoreError','FHDFCE_GetAutoClean'); if(fnAc()>0){ InterfaceText('CfgSettings','FHDFCE_LblAutoClean',CT('FHDFCE.UI.OptAutoClean')+': '+txtOn); } else { InterfaceText('CfgSettings','FHDFCE_LblAutoClean',CT('FHDFCE.UI.OptAutoClean')+': '+txtOff); } unknown fnRam=ImportedFunction('FHDFastCoreError','FHDFCE_GetRamText'); InterfaceText('CfgSettings','FHDFCE_LblRam',fnRam()); unknown fnCl=ImportedFunction('FHDFastCoreError','FHDFCE_GetCleanStatus'); str clTxt=fnCl(); if(clTxt!=''){ InterfaceText('CfgSettings','FHDFCE_LblStatus','<color=120,255,160>'+clTxt+'</color>'); } else { unknown fnRst=ImportedFunction('FHDFastCoreError','FHDFCE_GetRestartNeeded'); if(fnRst()>0){ InterfaceText('CfgSettings','FHDFCE_LblStatus','<color=255,215,0>'+CT('FHDFCE.UI.RestartNote')+'</color>'); } else { InterfaceText('CfgSettings','FHDFCE_LblStatus','<color=140,210,255>'+CT('FHDFCE.UI.SavedNote')+'</color>'); } } unknown fnHdr=ImportedFunction('FHDFastCoreError','FHDFCE_GetStatsHeader'); InterfaceText('CfgSettings','FHDFCE_LblStats',fnHdr()); unknown fnPg=ImportedFunction('FHDFastCoreError','FHDFCE_GetPageText'); InterfaceText('CfgSettings','FHDFCE_LblReport',fnPg()); unknown fnPi=ImportedFunction('FHDFastCoreError','FHDFCE_GetPageIndex'); unknown fnPc=ImportedFunction('FHDFastCoreError','FHDFCE_GetPageCount'); InterfaceText('CfgSettings','FHDFCE_LblPage',CT('FHDFCE.UI.PageWord')+' '+fnPi()+'/'+fnPc());
+        RestoreStatus=unknown fnCl=ImportedFunction('FHDFastCoreError','FHDFCE_GetCleanStatus'); str clTxt=fnCl(); if(clTxt!=''){ InterfaceText('CfgSettings','FHDFCE_LblStatus','<color=120,255,160>'+clTxt+'</color>'); } else { unknown fnRst=ImportedFunction('FHDFastCoreError','FHDFCE_GetRestartNeeded'); if(fnRst()>0){ InterfaceText('CfgSettings','FHDFCE_LblStatus','<color=255,215,0>'+CT('FHDFCE.UI.RestartNote')+'</color>'); } else { InterfaceText('CfgSettings','FHDFCE_LblStatus','<color=140,210,255>'+CT('FHDFCE.UI.SavedNote')+'</color>'); } }
+    }
+}

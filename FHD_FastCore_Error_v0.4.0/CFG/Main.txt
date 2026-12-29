@@ -1,0 +1,783 @@
+Data ^{
+    ScriptLibs ^{
+        FHDFastCoreError ~{
+            Path=Mods\FHD_MODS\FHD_FastCore_Error\Native\FHD_FastCore_Error.FHDPlugin.dll
+            FHDFCE_OnStartSession=int,FHDFCE_OnStartSession
+            FHDFCE_OnLoadCheck=int,FHDFCE_OnLoadCheck
+            FHDFCE_OnLoadCheckTest=int,FHDFCE_OnLoadCheckTest
+            FHDFCE_GetPopupPending=int,FHDFCE_GetPopupPending
+            FHDFCE_MarkPopupShown=int,FHDFCE_MarkPopupShown
+            FHDFCE_GetPopupText=str,FHDFCE_GetPopupText
+            FHDFCE_GetStatsHeader=str,FHDFCE_GetStatsHeader
+            FHDFCE_RefreshReport=int,FHDFCE_RefreshReport
+            FHDFCE_GetPageIndex=int,FHDFCE_GetPageIndex
+            FHDFCE_GetPageCount=int,FHDFCE_GetPageCount
+            FHDFCE_PrevPage=int,FHDFCE_PrevPage
+            FHDFCE_NextPage=int,FHDFCE_NextPage
+            FHDFCE_OnCloseOverlay=int,FHDFCE_OnCloseOverlay
+            FHDFCE_GetPageText=str,FHDFCE_GetPageText
+            FHDFCE_GetPresimDays=int,FHDFCE_GetPresimDays
+            FHDFCE_DecPresimDays=int,FHDFCE_DecPresimDays
+            FHDFCE_IncPresimDays=int,FHDFCE_IncPresimDays
+            FHDFCE_GetFastSector=int,FHDFCE_GetFastSector
+            FHDFCE_ToggleFastSector=int,FHDFCE_ToggleFastSector
+            FHDFCE_GetFastFaction=int,FHDFCE_GetFastFaction
+            FHDFCE_ToggleFastFaction=int,FHDFCE_ToggleFastFaction
+            FHDFCE_GetFastRating=int,FHDFCE_GetFastRating
+            FHDFCE_ToggleFastRating=int,FHDFCE_ToggleFastRating
+            FHDFCE_GetGuardAvg=int,FHDFCE_GetGuardAvg
+            FHDFCE_ToggleGuardAvg=int,FHDFCE_ToggleGuardAvg
+            FHDFCE_GetFastRatio=int,FHDFCE_GetFastRatio
+            FHDFCE_ToggleFastRatio=int,FHDFCE_ToggleFastRatio
+            FHDFCE_GetGuardIcons=int,FHDFCE_GetGuardIcons
+            FHDFCE_ToggleGuardIcons=int,FHDFCE_ToggleGuardIcons
+            FHDFCE_GetGuardPilots=int,FHDFCE_GetGuardPilots
+            FHDFCE_ToggleGuardPilots=int,FHDFCE_ToggleGuardPilots
+            FHDFCE_GetGuardRecovery=int,FHDFCE_GetGuardRecovery
+            FHDFCE_ToggleGuardRecovery=int,FHDFCE_ToggleGuardRecovery
+            FHDFCE_GetOrphanMode=int,FHDFCE_GetOrphanMode
+            FHDFCE_CycleOrphanMode=int,FHDFCE_CycleOrphanMode
+            FHDFCE_GetPopupEnabled=int,FHDFCE_GetPopupEnabled
+            FHDFCE_TogglePopupEnabled=int,FHDFCE_TogglePopupEnabled
+            FHDFCE_GetSpeedup=int,FHDFCE_GetSpeedup
+            FHDFCE_ToggleSpeedup=int,FHDFCE_ToggleSpeedup
+            FHDFCE_GetErrorGuard=int,FHDFCE_GetErrorGuard
+            FHDFCE_ToggleErrorGuard=int,FHDFCE_ToggleErrorGuard
+            FHDFCE_ShowSafeView=int,FHDFCE_ShowSafeView
+            FHDFCE_ShowRiskView=int,FHDFCE_ShowRiskView
+            FHDFCE_ShowFixesView=int,FHDFCE_ShowFixesView
+            FHDFCE_ShowLogView=int,FHDFCE_ShowLogView
+            FHDFCE_GetViewMode=int,FHDFCE_GetViewMode
+            FHDFCE_RunCleanNow=int,FHDFCE_RunCleanNow
+            FHDFCE_GetCleanStatus=str,FHDFCE_GetCleanStatus
+            FHDFCE_ShowProfView=int,FHDFCE_ShowProfView
+            FHDFCE_GetAutoClean=int,FHDFCE_GetAutoClean
+            FHDFCE_ToggleAutoClean=int,FHDFCE_ToggleAutoClean
+            FHDFCE_GetRamText=str,FHDFCE_GetRamText
+            FHDFCE_GetRestartNeeded=int,FHDFCE_GetRestartNeeded
+            FHDFCE_GetMainMenuMoved=int,FHDFCE_GetMainMenuMoved
+            FHDFCE_MarkMainMenuMoved=int,FHDFCE_MarkMainMenuMoved
+        }
+        FHDFCE_OnStart=FHDFastCoreError
+        FHDFCE_OnLoad=FHDFastCoreError
+    }
+}
+BV ^{
+    OnStart ^{
+        FHDFCE_OnStart ~{
+            00=unknown fnStart=ImportedFunction('FHDFastCoreError','FHDFCE_OnStartSession');
+            01=fnStart();
+        }
+    }
+    OnLoad ^{
+        FHDFCE_OnLoad ~{
+            00=int tmFlag=int(CT('FHDFCE.TestMode'));
+            01=if(tmFlag==1){ unknown fnChkT=ImportedFunction('FHDFastCoreError','FHDFCE_OnLoadCheckTest'); fnChkT(); } else { unknown fnChk=ImportedFunction('FHDFastCoreError','FHDFCE_OnLoadCheck'); fnChk(); }
+        }
+    }
+}
+ML ^{
+    StarMap ~{
+        Panel ~{
+            OnMouseEnterCode ~{
+                00=unknown fnPend=ImportedFunction('FHDFastCoreError','FHDFCE_GetPopupPending');
+                01=if(fnPend()==1){ unknown fnMk=ImportedFunction('FHDFastCoreError','FHDFCE_MarkPopupShown'); fnMk(); unknown fnTxt=ImportedFunction('FHDFastCoreError','FHDFCE_GetPopupText'); MessageBox(fnTxt()); }
+            }
+        }
+    }
+    Planet ~{
+        Panel ~{
+            OnMouseEnterCode ~{
+                00=unknown fnPend=ImportedFunction('FHDFastCoreError','FHDFCE_GetPopupPending');
+                01=if(fnPend()==1){ unknown fnMk=ImportedFunction('FHDFastCoreError','FHDFCE_MarkPopupShown'); fnMk(); unknown fnTxt=ImportedFunction('FHDFastCoreError','FHDFCE_GetPopupText'); MessageBox(fnTxt()); }
+            }
+        }
+    }
+    PlanetNO ~{
+        Panel ~{
+            OnMouseEnterCode ~{
+                00=unknown fnPend=ImportedFunction('FHDFastCoreError','FHDFCE_GetPopupPending');
+                01=if(fnPend()==1){ unknown fnMk=ImportedFunction('FHDFastCoreError','FHDFCE_MarkPopupShown'); fnMk(); unknown fnTxt=ImportedFunction('FHDFastCoreError','FHDFCE_GetPopupText'); MessageBox(fnTxt()); }
+            }
+        }
+    }
+    RuinsTalk ~{
+        Panel ~{
+            OnMouseEnterCode ~{
+                00=unknown fnPend=ImportedFunction('FHDFastCoreError','FHDFCE_GetPopupPending');
+                01=if(fnPend()==1){ unknown fnMk=ImportedFunction('FHDFastCoreError','FHDFCE_MarkPopupShown'); fnMk(); unknown fnTxt=ImportedFunction('FHDFastCoreError','FHDFCE_GetPopupText'); MessageBox(fnTxt()); }
+            }
+        }
+    }
+    Hangar ~{
+        Panel ~{
+            OnMouseEnterCode ~{
+                00=unknown fnPend=ImportedFunction('FHDFastCoreError','FHDFCE_GetPopupPending');
+                01=if(fnPend()==1){ unknown fnMk=ImportedFunction('FHDFastCoreError','FHDFCE_MarkPopupShown'); fnMk(); unknown fnTxt=ImportedFunction('FHDFastCoreError','FHDFCE_GetPopupText'); MessageBox(fnTxt()); }
+            }
+        }
+    }
+    MainForm ~{
+        Panel ~{
+            OnMouseEnterCode ~{
+                00=unknown fnMm=ImportedFunction('FHDFastCoreError','FHDFCE_GetMainMenuMoved');
+                01=if(Player()==0 && fnMm()==0){ int sw=GetGameOptions('ResolutionX'); int sh=GetGameOptions('ResolutionY'); int dy=0; if(sh>768){ dy=sh-768; } int ox=132; if(sw>1024){ ox=(sw-760)/2; } int oy=114; if(sh>768){ oy=(sh-540)/2; } InterfacePos('CfgSettings','FHDFCE_BtnFast',52,548+dy,-10); InterfacePos('CfgSettings','FHDFCE_Overlay',ox,oy,-1800); unknown fnMkMm=ImportedFunction('FHDFastCoreError','FHDFCE_MarkMainMenuMoved'); fnMkMm(); }
+            }
+        }
+    }
+    CfgSettings ~{
+        Panel ~{
+            Panel ~{
+                GraphButton ~{
+                }
+                GraphButton ~{
+                }
+                GraphButton ~{
+                }
+                GraphButton ~{
+                }
+                GraphButton ~{
+                    Name=FHDFCE_BtnFast
+                    Pos=52,548,-10
+                    Size=172,46
+                    Kind=Normal
+                    KindHit=Rect
+                    Style=Style.GB.SoundNormal
+                    Font=Font.2Ranger
+                    ImageNormal=GI,Bm.FHDFCE.2FastBtnN
+                    ImageNormalA=GI,Bm.FHDFCE.2FastBtnA
+                    ImageDown=GI,Bm.FHDFCE.2FastBtnD
+                    ImageDownA=GI,Bm.FHDFCE.2FastBtnD
+                    Caption=FAST
+                    CaptionColorNormal=6,24,36
+                    CaptionColorNormalA=2,16,26
+                    CaptionColorDown=180,240,255
+                    CaptionColorDownA=180,240,255
+                    CaptionSme=0,-1,0,1
+                    OnPressCode ~{
+                        00=unknown fnRef=ImportedFunction('FHDFastCoreError','FHDFCE_RefreshReport');
+                        01=fnRef();
+                        02=ExecuteCodeFromString(CT('Script.FHDFCE_UI.Open'));
+                        03=ExecuteCodeFromString(CT('Script.FHDFCE_UI.Refresh'));
+                    }
+                }
+            }
+            Panel ~{
+            }
+            Panel ~{
+                Name=FHDFCE_Overlay
+                Active=False
+                MouseBlocking=True
+                MouseBlockingTest=True
+                Pos=132,114,-1800
+                PosZ=-1800
+                Size=760,540
+                GraphButton ~{
+                    Name=FHDFCE_BgImg
+                    Pos=0,0,0
+                    PosZ=0
+                    Size=760,540
+                    MouseBlocking=True
+                    MouseBlockingTest=True
+                    Kind=Normal
+                    KindHit=Rect
+                    ImageNormal=GI,Bm.FHDFCE.2PanelBg
+                    ImageNormalA=GI,Bm.FHDFCE.2PanelBg
+                    ImageDown=GI,Bm.FHDFCE.2PanelBg
+                    ImageDownA=GI,Bm.FHDFCE.2PanelBg
+                }
+                Label ~{
+                    Name=FHDFCE_LblTitle
+                    Pos=18,12,-10
+                    Size=410,24
+                    Font=Font.2Normal
+                    TextColor=110,225,255
+                    AlignX=Left
+                    AlignY=Center
+                    WordWrap=False
+                    Text=FHDFCE.UI.Title
+                }
+                Label ~{
+                    Name=FHDFCE_LblRam
+                    Pos=430,12,-10
+                    Size=276,24
+                    Font=Font.2Normal
+                    TextColor=120,235,190
+                    AlignX=Right
+                    AlignY=Center
+                    WordWrap=False
+                    Text=
+                }
+                GraphButton ~{
+                    Name=FHDFCE_BtnCloseTop
+                    Pos=716,10,-20
+                    Size=32,26
+                    Kind=Normal
+                    KindHit=Rect
+                    Style=Style.GB.SoundNormal
+                    Font=Font.2Normal
+                    ImageNormal=GI,Bm.FHDFCE.2SmallN
+                    ImageNormalA=GI,Bm.FHDFCE.2SmallA
+                    ImageDown=GI,Bm.FHDFCE.2SmallD
+                    ImageDownA=GI,Bm.FHDFCE.2SmallD
+                    Caption=X
+                    CaptionColorNormal=255,180,180
+                    CaptionColorNormalA=255,255,255
+                    CaptionColorDown=220,120,120
+                    CaptionColorDownA=220,120,120
+                    OnPressCode ~{
+                        00=ExecuteCodeFromString(CT('Script.FHDFCE_UI.Close'));
+                    }
+                }
+                Label ~{
+                    Name=FHDFCE_LblPresimTitle
+                    Pos=24,58,-10
+                    Size=210,24
+                    Font=Font.2Normal
+                    TextColor=205,235,255
+                    AlignX=Left
+                    AlignY=Center
+                    WordWrap=False
+                    Text=FHDFCE.UI.PresimLabel
+                }
+                GraphButton ~{
+                    Name=FHDFCE_BtnPresimDec
+                    Pos=240,56,-20
+                    OnMouseEnterCode ~{
+                        00=InterfaceText('CfgSettings','FHDFCE_LblStatus','<color=180,255,220>'+CT('FHDFCE.UI.HintPresim')+'</color>');
+                    }
+                    OnMouseLeaveCode ~{
+                        00=ExecuteCodeFromString(CT('Script.FHDFCE_UI.RestoreStatus'));
+                    }
+                    Size=32,26
+                    Kind=Normal
+                    KindHit=Rect
+                    Style=Style.GB.SoundNormal
+                    Font=Font.2Normal
+                    ImageNormal=GI,Bm.FHDFCE.2SmallN
+                    ImageNormalA=GI,Bm.FHDFCE.2SmallA
+                    ImageDown=GI,Bm.FHDFCE.2SmallD
+                    ImageDownA=GI,Bm.FHDFCE.2SmallD
+                    Caption=-
+                    CaptionColorNormal=220,245,255
+                    CaptionColorNormalA=255,255,255
+                    CaptionColorDown=160,210,240
+                    CaptionColorDownA=160,210,240
+                    OnPressCode ~{
+                        00=unknown fnD=ImportedFunction('FHDFastCoreError','FHDFCE_DecPresimDays');
+                        01=fnD();
+                        02=ExecuteCodeFromString(CT('Script.FHDFCE_UI.Refresh'));
+                    }
+                }
+                Label ~{
+                    Name=FHDFCE_LblPresimVal
+                    Pos=280,58,-10
+                    Size=230,24
+                    Font=Font.2Normal
+                    TextColor=110,245,190
+                    AlignX=Center
+                    AlignY=Center
+                    WordWrap=False
+                    Text=[#............] 60 / 300
+                }
+                GraphButton ~{
+                    Name=FHDFCE_BtnPresimInc
+                    Pos=518,56,-20
+                    OnMouseEnterCode ~{
+                        00=InterfaceText('CfgSettings','FHDFCE_LblStatus','<color=180,255,220>'+CT('FHDFCE.UI.HintPresim')+'</color>');
+                    }
+                    OnMouseLeaveCode ~{
+                        00=ExecuteCodeFromString(CT('Script.FHDFCE_UI.RestoreStatus'));
+                    }
+                    Size=32,26
+                    Kind=Normal
+                    KindHit=Rect
+                    Style=Style.GB.SoundNormal
+                    Font=Font.2Normal
+                    ImageNormal=GI,Bm.FHDFCE.2SmallN
+                    ImageNormalA=GI,Bm.FHDFCE.2SmallA
+                    ImageDown=GI,Bm.FHDFCE.2SmallD
+                    ImageDownA=GI,Bm.FHDFCE.2SmallD
+                    Caption=+
+                    CaptionColorNormal=220,245,255
+                    CaptionColorNormalA=255,255,255
+                    CaptionColorDown=160,210,240
+                    CaptionColorDownA=160,210,240
+                    OnPressCode ~{
+                        00=unknown fnI=ImportedFunction('FHDFastCoreError','FHDFCE_IncPresimDays');
+                        01=fnI();
+                        02=ExecuteCodeFromString(CT('Script.FHDFCE_UI.Refresh'));
+                    }
+                }
+                GraphButton ~{
+                    Name=FHDFCE_BtnSpeedup
+                    Pos=24,88,-10
+                    Size=348,28
+                    Kind=Normal
+                    KindHit=Rect
+                    Style=Style.GB.SoundNormal
+                    ImageNormal=GI,Bm.FHDFCE.2TogOffN
+                    ImageNormalA=GI,Bm.FHDFCE.2TogOffA
+                    ImageDown=GI,Bm.FHDFCE.2TogOffD
+                    ImageDownA=GI,Bm.FHDFCE.2TogOffD
+                    OnMouseEnterCode ~{
+                        00=InterfaceText('CfgSettings','FHDFCE_LblStatus','<color=180,255,220>'+CT('FHDFCE.UI.HintSpeedup')+'</color>');
+                    }
+                    OnMouseLeaveCode ~{
+                        00=ExecuteCodeFromString(CT('Script.FHDFCE_UI.RestoreStatus'));
+                    }
+                    OnPressCode ~{
+                        00=unknown fnT=ImportedFunction('FHDFastCoreError','FHDFCE_ToggleSpeedup');
+                        01=fnT();
+                        02=ExecuteCodeFromString(CT('Script.FHDFCE_UI.Refresh'));
+                    }
+                }
+                Label ~{
+                    Name=FHDFCE_LblSpeedup
+                    Pos=36,93,-20
+                    Size=324,18
+                    Font=Font.2Normal
+                    TextColor=225,242,255
+                    AlignX=Center
+                    AlignY=Center
+                    WordWrap=False
+                    Text=
+                }
+                GraphButton ~{
+                    Name=FHDFCE_BtnErrorGuard
+                    Pos=388,88,-10
+                    Size=348,28
+                    Kind=Normal
+                    KindHit=Rect
+                    Style=Style.GB.SoundNormal
+                    ImageNormal=GI,Bm.FHDFCE.2TogOffN
+                    ImageNormalA=GI,Bm.FHDFCE.2TogOffA
+                    ImageDown=GI,Bm.FHDFCE.2TogOffD
+                    ImageDownA=GI,Bm.FHDFCE.2TogOffD
+                    OnMouseEnterCode ~{
+                        00=InterfaceText('CfgSettings','FHDFCE_LblStatus','<color=180,255,220>'+CT('FHDFCE.UI.HintErrorGuard')+'</color>');
+                    }
+                    OnMouseLeaveCode ~{
+                        00=ExecuteCodeFromString(CT('Script.FHDFCE_UI.RestoreStatus'));
+                    }
+                    OnPressCode ~{
+                        00=unknown fnT=ImportedFunction('FHDFastCoreError','FHDFCE_ToggleErrorGuard');
+                        01=fnT();
+                        02=ExecuteCodeFromString(CT('Script.FHDFCE_UI.Refresh'));
+                    }
+                }
+                Label ~{
+                    Name=FHDFCE_LblErrorGuard
+                    Pos=400,93,-20
+                    Size=324,18
+                    Font=Font.2Normal
+                    TextColor=225,242,255
+                    AlignX=Center
+                    AlignY=Center
+                    WordWrap=False
+                    Text=
+                }
+                GraphButton ~{
+                    Name=FHDFCE_BtnPopupOpt
+                    Pos=388,122,-10
+                    Size=348,28
+                    Kind=Normal
+                    KindHit=Rect
+                    Style=Style.GB.SoundNormal
+                    ImageNormal=GI,Bm.FHDFCE.2TogOffN
+                    ImageNormalA=GI,Bm.FHDFCE.2TogOffA
+                    ImageDown=GI,Bm.FHDFCE.2TogOffD
+                    ImageDownA=GI,Bm.FHDFCE.2TogOffD
+                    OnMouseEnterCode ~{
+                        00=InterfaceText('CfgSettings','FHDFCE_LblStatus','<color=180,255,220>'+CT('FHDFCE.UI.HintPopupOpt')+'</color>');
+                    }
+                    OnMouseLeaveCode ~{
+                        00=ExecuteCodeFromString(CT('Script.FHDFCE_UI.RestoreStatus'));
+                    }
+                    OnPressCode ~{
+                        00=unknown fnT=ImportedFunction('FHDFastCoreError','FHDFCE_TogglePopupEnabled');
+                        01=fnT();
+                        02=ExecuteCodeFromString(CT('Script.FHDFCE_UI.Refresh'));
+                    }
+                }
+                Label ~{
+                    Name=FHDFCE_LblPopupOpt
+                    Pos=400,127,-20
+                    Size=324,18
+                    Font=Font.2Normal
+                    TextColor=225,242,255
+                    AlignX=Center
+                    AlignY=Center
+                    WordWrap=False
+                    Text=
+                }
+                GraphButton ~{
+                    Name=FHDFCE_BtnAutoClean
+                    Pos=24,122,-10
+                    Size=348,28
+                    Kind=Normal
+                    KindHit=Rect
+                    Style=Style.GB.SoundNormal
+                    ImageNormal=GI,Bm.FHDFCE.2TogOffN
+                    ImageNormalA=GI,Bm.FHDFCE.2TogOffA
+                    ImageDown=GI,Bm.FHDFCE.2TogOffD
+                    ImageDownA=GI,Bm.FHDFCE.2TogOffD
+                    OnMouseEnterCode ~{
+                        00=InterfaceText('CfgSettings','FHDFCE_LblStatus','<color=180,255,220>'+CT('FHDFCE.UI.HintAutoClean')+'</color>');
+                    }
+                    OnMouseLeaveCode ~{
+                        00=ExecuteCodeFromString(CT('Script.FHDFCE_UI.RestoreStatus'));
+                    }
+                    OnPressCode ~{
+                        00=unknown fnAc=ImportedFunction('FHDFastCoreError','FHDFCE_ToggleAutoClean');
+                        01=fnAc();
+                        02=ExecuteCodeFromString(CT('Script.FHDFCE_UI.Refresh'));
+                    }
+                }
+                Label ~{
+                    Name=FHDFCE_LblAutoClean
+                    Pos=36,127,-20
+                    Size=324,18
+                    Font=Font.2Normal
+                    TextColor=225,242,255
+                    AlignX=Center
+                    AlignY=Center
+                    WordWrap=False
+                    Text=
+                }
+                Label ~{
+                    Name=FHDFCE_LblOrphanTitle
+                    Pos=24,165,-10
+                    Size=150,22
+                    Font=Font.2Normal
+                    TextColor=205,235,255
+                    AlignX=Left
+                    AlignY=Center
+                    WordWrap=False
+                    Text=FHDFCE.UI.OrphanLabel
+                }
+                GraphButton ~{
+                    Name=FHDFCE_BtnLog
+                    Pos=180,162,-20
+                    Size=156,28
+                    Kind=Normal
+                    KindHit=Rect
+                    Style=Style.GB.SoundNormal
+                    Font=Font.2Normal
+                    ImageNormal=GI,Bm.FHDFCE.2BtnN
+                    ImageNormalA=GI,Bm.FHDFCE.2BtnA
+                    ImageDown=GI,Bm.FHDFCE.2BtnD
+                    ImageDownA=GI,Bm.FHDFCE.2BtnD
+                    Caption=FHDFCE.UI.BtnLog
+                    CaptionColorNormal=220,245,255
+                    CaptionColorNormalA=255,255,255
+                    CaptionColorDown=160,210,240
+                    CaptionColorDownA=160,210,240
+                    OnMouseEnterCode ~{
+                        00=InterfaceText('CfgSettings','FHDFCE_LblStatus','<color=180,255,220>'+CT('FHDFCE.UI.HintLog')+'</color>');
+                    }
+                    OnMouseLeaveCode ~{
+                        00=ExecuteCodeFromString(CT('Script.FHDFCE_UI.RestoreStatus'));
+                    }
+                    OnPressCode ~{
+                        00=unknown fnLog=ImportedFunction('FHDFastCoreError','FHDFCE_ShowLogView');
+                        01=fnLog();
+                        02=ExecuteCodeFromString(CT('Script.FHDFCE_UI.Refresh'));
+                    }
+                }
+                GraphButton ~{
+                    Name=FHDFCE_BtnClean
+                    Pos=348,162,-20
+                    Size=156,28
+                    Kind=Normal
+                    KindHit=Rect
+                    Style=Style.GB.SoundNormal
+                    Font=Font.2Normal
+                    ImageNormal=GI,Bm.FHDFCE.2BtnN
+                    ImageNormalA=GI,Bm.FHDFCE.2BtnA
+                    ImageDown=GI,Bm.FHDFCE.2BtnD
+                    ImageDownA=GI,Bm.FHDFCE.2BtnD
+                    Caption=FHDFCE.UI.BtnClean
+                    CaptionColorNormal=140,255,175
+                    CaptionColorNormalA=255,255,255
+                    CaptionColorDown=90,210,125
+                    CaptionColorDownA=90,210,125
+                    OnMouseEnterCode ~{
+                        00=InterfaceText('CfgSettings','FHDFCE_LblStatus','<color=180,255,220>'+CT('FHDFCE.UI.HintClean')+'</color>');
+                    }
+                    OnMouseLeaveCode ~{
+                        00=ExecuteCodeFromString(CT('Script.FHDFCE_UI.RestoreStatus'));
+                    }
+                    OnPressCode ~{
+                        00=unknown fnCln=ImportedFunction('FHDFastCoreError','FHDFCE_RunCleanNow');
+                        01=fnCln();
+                        02=ExecuteCodeFromString(CT('Script.FHDFCE_UI.Refresh'));
+                    }
+                }
+                Label ~{
+                    Name=FHDFCE_LblStatus
+                    Pos=24,200,-10
+                    Size=712,36
+                    Font=Font.2Normal
+                    TextColor=140,210,255
+                    AlignX=Left
+                    AlignY=Top
+                    WordWrap=True
+                    Text=
+                }
+                Label ~{
+                    Name=FHDFCE_LblStats
+                    Pos=24,255,-10
+                    Size=712,20
+                    Font=Font.2Normal
+                    TextColor=255,220,120
+                    AlignX=Left
+                    AlignY=Center
+                    WordWrap=False
+                    Text=
+                }
+                GraphButton ~{
+                    Name=FHDFCE_BtnTabSafe
+                    Pos=24,282,-20
+                    Size=156,28
+                    Kind=Normal
+                    KindHit=Rect
+                    Style=Style.GB.SoundNormal
+                    Font=Font.2Normal
+                    ImageNormal=GI,Bm.FHDFCE.2BtnN
+                    ImageNormalA=GI,Bm.FHDFCE.2BtnA
+                    ImageDown=GI,Bm.FHDFCE.2BtnD
+                    ImageDownA=GI,Bm.FHDFCE.2BtnD
+                    Caption=FHDFCE.UI.BtnTabSafe
+                    CaptionColorNormal=110,255,150
+                    CaptionColorNormalA=255,255,255
+                    CaptionColorDown=80,210,120
+                    CaptionColorDownA=80,210,120
+                    OnMouseEnterCode ~{
+                        00=InterfaceText('CfgSettings','FHDFCE_LblStatus','<color=180,255,220>'+CT('FHDFCE.UI.HintTabSafe')+'</color>');
+                    }
+                    OnMouseLeaveCode ~{
+                        00=ExecuteCodeFromString(CT('Script.FHDFCE_UI.RestoreStatus'));
+                    }
+                    OnPressCode ~{
+                        00=unknown fnTab=ImportedFunction('FHDFastCoreError','FHDFCE_ShowSafeView');
+                        01=fnTab();
+                        02=ExecuteCodeFromString(CT('Script.FHDFCE_UI.Refresh'));
+                    }
+                }
+                GraphButton ~{
+                    Name=FHDFCE_BtnTabRisk
+                    Pos=190,282,-20
+                    Size=156,28
+                    Kind=Normal
+                    KindHit=Rect
+                    Style=Style.GB.SoundNormal
+                    Font=Font.2Normal
+                    ImageNormal=GI,Bm.FHDFCE.2BtnN
+                    ImageNormalA=GI,Bm.FHDFCE.2BtnA
+                    ImageDown=GI,Bm.FHDFCE.2BtnD
+                    ImageDownA=GI,Bm.FHDFCE.2BtnD
+                    Caption=FHDFCE.UI.BtnTabRisk
+                    CaptionColorNormal=255,130,130
+                    CaptionColorNormalA=255,255,255
+                    CaptionColorDown=220,90,90
+                    CaptionColorDownA=220,90,90
+                    OnMouseEnterCode ~{
+                        00=InterfaceText('CfgSettings','FHDFCE_LblStatus','<color=180,255,220>'+CT('FHDFCE.UI.HintTabRisk')+'</color>');
+                    }
+                    OnMouseLeaveCode ~{
+                        00=ExecuteCodeFromString(CT('Script.FHDFCE_UI.RestoreStatus'));
+                    }
+                    OnPressCode ~{
+                        00=unknown fnTab=ImportedFunction('FHDFastCoreError','FHDFCE_ShowRiskView');
+                        01=fnTab();
+                        02=ExecuteCodeFromString(CT('Script.FHDFCE_UI.Refresh'));
+                    }
+                }
+                GraphButton ~{
+                    Name=FHDFCE_BtnTabFixes
+                    Pos=356,282,-20
+                    Size=156,28
+                    Kind=Normal
+                    KindHit=Rect
+                    Style=Style.GB.SoundNormal
+                    Font=Font.2Normal
+                    ImageNormal=GI,Bm.FHDFCE.2BtnN
+                    ImageNormalA=GI,Bm.FHDFCE.2BtnA
+                    ImageDown=GI,Bm.FHDFCE.2BtnD
+                    ImageDownA=GI,Bm.FHDFCE.2BtnD
+                    Caption=FHDFCE.UI.BtnTabFixes
+                    CaptionColorNormal=110,225,255
+                    CaptionColorNormalA=255,255,255
+                    CaptionColorDown=80,185,225
+                    CaptionColorDownA=80,185,225
+                    OnMouseEnterCode ~{
+                        00=InterfaceText('CfgSettings','FHDFCE_LblStatus','<color=180,255,220>'+CT('FHDFCE.UI.HintTabFixes')+'</color>');
+                    }
+                    OnMouseLeaveCode ~{
+                        00=ExecuteCodeFromString(CT('Script.FHDFCE_UI.RestoreStatus'));
+                    }
+                    OnPressCode ~{
+                        00=unknown fnTab=ImportedFunction('FHDFastCoreError','FHDFCE_ShowFixesView');
+                        01=fnTab();
+                        02=ExecuteCodeFromString(CT('Script.FHDFCE_UI.Refresh'));
+                    }
+                }
+                GraphButton ~{
+                    Name=FHDFCE_BtnTabProf
+                    Pos=522,282,-20
+                    Size=156,28
+                    Kind=Normal
+                    KindHit=Rect
+                    Style=Style.GB.SoundNormal
+                    Font=Font.2Normal
+                    ImageNormal=GI,Bm.FHDFCE.2BtnN
+                    ImageNormalA=GI,Bm.FHDFCE.2BtnA
+                    ImageDown=GI,Bm.FHDFCE.2BtnD
+                    ImageDownA=GI,Bm.FHDFCE.2BtnD
+                    Caption=FHDFCE.UI.BtnTabProf
+                    CaptionColorNormal=255,215,90
+                    CaptionColorNormalA=255,255,255
+                    CaptionColorDown=210,170,60
+                    CaptionColorDownA=210,170,60
+                    OnMouseEnterCode ~{
+                        00=InterfaceText('CfgSettings','FHDFCE_LblStatus','<color=180,255,220>'+CT('FHDFCE.UI.HintTabProf')+'</color>');
+                    }
+                    OnMouseLeaveCode ~{
+                        00=ExecuteCodeFromString(CT('Script.FHDFCE_UI.RestoreStatus'));
+                    }
+                    OnPressCode ~{
+                        00=unknown fnTab=ImportedFunction('FHDFastCoreError','FHDFCE_ShowProfView');
+                        01=fnTab();
+                        02=ExecuteCodeFromString(CT('Script.FHDFCE_UI.Refresh'));
+                    }
+                }
+                Label ~{
+                    Name=FHDFCE_LblReport
+                    Pos=24,315,-10
+                    Size=712,176
+                    Font=Font.2Normal
+                    TextColor=220,238,255
+                    AlignX=Left
+                    AlignY=Top
+                    WordWrap=True
+                    Text=
+                }
+                GraphButton ~{
+                    Name=FHDFCE_BtnPrev
+                    Pos=24,502,-20
+                    Size=32,26
+                    Kind=Normal
+                    KindHit=Rect
+                    Style=Style.GB.SoundNormal
+                    Font=Font.2Normal
+                    ImageNormal=GI,Bm.FHDFCE.2SmallN
+                    ImageNormalA=GI,Bm.FHDFCE.2SmallA
+                    ImageDown=GI,Bm.FHDFCE.2SmallD
+                    ImageDownA=GI,Bm.FHDFCE.2SmallD
+                    Caption=-
+                    CaptionColorNormal=220,245,255
+                    CaptionColorNormalA=255,255,255
+                    CaptionColorDown=160,210,240
+                    CaptionColorDownA=160,210,240
+                    OnPressCode ~{
+                        00=unknown fnP=ImportedFunction('FHDFastCoreError','FHDFCE_PrevPage');
+                        01=fnP();
+                        02=ExecuteCodeFromString(CT('Script.FHDFCE_UI.Refresh'));
+                    }
+                }
+                Label ~{
+                    Name=FHDFCE_LblPage
+                    Pos=62,504,-10
+                    Size=100,22
+                    Font=Font.2Normal
+                    TextColor=190,225,255
+                    AlignX=Center
+                    AlignY=Center
+                    WordWrap=False
+                    Text=1/1
+                }
+                GraphButton ~{
+                    Name=FHDFCE_BtnNext
+                    Pos=168,502,-20
+                    Size=32,26
+                    Kind=Normal
+                    KindHit=Rect
+                    Style=Style.GB.SoundNormal
+                    Font=Font.2Normal
+                    ImageNormal=GI,Bm.FHDFCE.2SmallN
+                    ImageNormalA=GI,Bm.FHDFCE.2SmallA
+                    ImageDown=GI,Bm.FHDFCE.2SmallD
+                    ImageDownA=GI,Bm.FHDFCE.2SmallD
+                    Caption=+
+                    CaptionColorNormal=220,245,255
+                    CaptionColorNormalA=255,255,255
+                    CaptionColorDown=160,210,240
+                    CaptionColorDownA=160,210,240
+                    OnPressCode ~{
+                        00=unknown fnN=ImportedFunction('FHDFastCoreError','FHDFCE_NextPage');
+                        01=fnN();
+                        02=ExecuteCodeFromString(CT('Script.FHDFCE_UI.Refresh'));
+                    }
+                }
+                GraphButton ~{
+                    Name=FHDFCE_BtnTestPopup
+                    Pos=412,501,-20
+                    OnMouseEnterCode ~{
+                        00=InterfaceText('CfgSettings','FHDFCE_LblStatus','<color=180,255,220>'+CT('FHDFCE.UI.HintPopup')+'</color>');
+                    }
+                    OnMouseLeaveCode ~{
+                        00=ExecuteCodeFromString(CT('Script.FHDFCE_UI.RestoreStatus'));
+                    }
+                    Size=156,28
+                    Kind=Normal
+                    KindHit=Rect
+                    Style=Style.GB.SoundNormal
+                    Font=Font.2Normal
+                    ImageNormal=GI,Bm.FHDFCE.2BtnN
+                    ImageNormalA=GI,Bm.FHDFCE.2BtnA
+                    ImageDown=GI,Bm.FHDFCE.2BtnD
+                    ImageDownA=GI,Bm.FHDFCE.2BtnD
+                    Caption=FHDFCE.UI.BtnTestPopup
+                    CaptionColorNormal=255,230,140
+                    CaptionColorNormalA=255,255,255
+                    CaptionColorDown=220,190,100
+                    CaptionColorDownA=220,190,100
+                    OnPressCode ~{
+                        00=unknown fnRef=ImportedFunction('FHDFastCoreError','FHDFCE_RefreshReport');
+                        01=fnRef();
+                        02=unknown fnPop=ImportedFunction('FHDFastCoreError','FHDFCE_GetPopupText');
+                        03=MessageBox(fnPop());
+                    }
+                }
+                GraphButton ~{
+                    Name=FHDFCE_BtnClose
+                    Pos=580,501,-20
+                    OnMouseEnterCode ~{
+                        00=InterfaceText('CfgSettings','FHDFCE_LblStatus','<color=180,255,220>'+CT('FHDFCE.UI.HintClose')+'</color>');
+                    }
+                    OnMouseLeaveCode ~{
+                        00=ExecuteCodeFromString(CT('Script.FHDFCE_UI.RestoreStatus'));
+                    }
+                    Size=156,28
+                    Kind=Normal
+                    KindHit=Rect
+                    Style=Style.GB.SoundNormal
+                    Font=Font.2Normal
+                    ImageNormal=GI,Bm.FHDFCE.2BtnN
+                    ImageNormalA=GI,Bm.FHDFCE.2BtnA
+                    ImageDown=GI,Bm.FHDFCE.2BtnD
+                    ImageDownA=GI,Bm.FHDFCE.2BtnD
+                    Caption=FHDFCE.UI.BtnClose
+                    CaptionColorNormal=220,240,255
+                    CaptionColorNormalA=255,255,255
+                    CaptionColorDown=160,210,240
+                    CaptionColorDownA=160,210,240
+                    OnPressCode ~{
+                        00=ExecuteCodeFromString(CT('Script.FHDFCE_UI.Close'));
+                    }
+                }
+            }
+        }
+    }
+}
